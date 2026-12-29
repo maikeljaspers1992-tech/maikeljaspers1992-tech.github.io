@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Smoosh Rush: Squishy Sort</title>
-<meta name="description" content="A color sorting puzzle for Android where every piece is a soft, bouncy squishy. In closed testing on Google Play.">
+<meta name="description" content="A color sorting puzzle for Android where every piece is a soft, bouncy squishy. 500 levels, 68 squishies to collect, plays offline.">
 <meta name="theme-color" content="#ff1f8f">
 <link rel="icon" href="img/icon-192.webp" type="image/webp">
 <meta property="og:title" content="Smoosh Rush: Squishy Sort">
@@ -16,69 +16,153 @@
 @font-face{font-family:Nunito;font-weight:700;src:url(fonts/nunito-700.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Nunito;font-weight:800 900;src:url(fonts/nunito-900.woff2) format("woff2");font-display:swap}
 :root{
-  --roze:#ff1f8f;--straal:#ff3f9f;--paars:#3b0a63;--nacht:#1f0438;--rand:#4a0046;
-  --geel:#ffe600;--wit:#fff;--zacht:#f3dcff;--groen:#7dff00;
+  --roze:#ff1f8f;--straal:#ff3f9f;--paars:#3b0a63;--paars2:#52157f;--nacht:#1f0438;--rand:#4a0046;
+  --geel:#ffe600;--wit:#fff;--zacht:#f3dcff;--groen:#7dff00;--blauw:#19d9ff;
+  --breed:1120px;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--nacht);color:var(--wit);font:700 1.0625rem/1.55 Nunito,system-ui,sans-serif}
 a{color:var(--geel);text-underline-offset:.18em}
 a:focus-visible,button:focus-visible{outline:3px solid var(--geel);outline-offset:3px}
+img{max-width:100%}
+.binnen{max-width:var(--breed);margin:0 auto;padding:0 16px}
 
-/* zelfde stralen als het startscherm van het spel */
-.kop{position:relative;overflow:hidden;text-align:center;padding:40px 16px 0;
+/* ---------- navigatie ---------- */
+.nav{position:sticky;top:0;z-index:10;background:rgba(31,4,56,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border-bottom:2px solid #3a0d5e}
+.nav .binnen{display:flex;align-items:center;gap:20px;height:60px}
+.merk{display:flex;align-items:center;gap:10px;color:var(--wit);text-decoration:none;font:400 1.3rem/1 Titan,sans-serif;white-space:nowrap}
+.merk img{width:36px;height:36px;border-radius:9px}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:0}
+.nav ul a{display:block;padding:8px 12px;border-radius:10px;color:var(--zacht);text-decoration:none;font-weight:800}
+.nav ul a:hover{background:#3a0d5e;color:var(--wit)}
+.knop{display:inline-block;background:var(--groen);color:var(--nacht);text-decoration:none;font:400 1.05rem/1 Titan,sans-serif;
+  padding:12px 18px;border-radius:14px;box-shadow:0 4px 0 #3c8a00;white-space:nowrap}
+.knop:active{transform:translateY(3px);box-shadow:0 1px 0 #3c8a00}
+.nav .knop{padding:10px 14px;font-size:.95rem}
+@media (max-width:820px){.nav ul{display:none}.nav .knop{margin-left:auto}}
+
+/* ---------- kop: zelfde stralen als het startscherm van het spel ---------- */
+.kop{position:relative;overflow:hidden;text-align:center;padding:44px 16px 0;
   background:radial-gradient(60% 50% at 50% 42%,#ffb300aa,#ff4d6d55 55%,#ff1f8f00 80%),
     repeating-conic-gradient(from 4deg at 50% 42%,var(--straal) 0 10deg,var(--roze) 10deg 20deg)}
 .icoon{width:96px;height:96px;border-radius:22px;display:block;margin:0 auto 14px;box-shadow:0 6px 0 var(--rand)}
-h1{margin:0;font:400 clamp(3.4rem,15vw,6.2rem)/.92 Titan,Nunito,sans-serif;letter-spacing:.01em;
+h1{margin:0;font:400 clamp(3.4rem,13vw,7rem)/.92 Titan,Nunito,sans-serif;letter-spacing:.01em;
   -webkit-text-stroke:.16em var(--rand);paint-order:stroke fill;transform:rotate(-3deg)}
 h1 span{display:block}
 h1 .rush{color:var(--geel);margin-left:.9em}
-.ondertitel{margin:18px auto 0;max-width:30ch;font-weight:900;font-size:1.25rem;line-height:1.3;
+.ondertitel{margin:18px auto 0;max-width:32ch;font-weight:900;font-size:clamp(1.2rem,2.6vw,1.5rem);line-height:1.3;
   -webkit-text-stroke:.22em var(--rand);paint-order:stroke fill}
+.kop .knop{margin-top:22px;font-size:1.2rem;padding:14px 22px}
 
 /* de band: weinig plekken, net als in het spel */
-.band{margin:34px auto 0;max-width:620px;padding:12px 10px 16px;background:var(--paars);border-radius:26px 26px 0 0;
+.band{margin:34px auto 0;max-width:640px;padding:12px 10px 16px;background:var(--paars);border-radius:26px 26px 0 0;
   box-shadow:inset 0 -10px 0 #2a0548}
 .plekken{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .plek{appearance:none;border:0;padding:6px;margin:0;border-radius:18px;background:#5a1690;cursor:pointer;aspect-ratio:1;
   touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.plek img{width:100%;height:100%;object-fit:contain;display:block;transform-origin:50% 92%;
+.plek img,.vak img{width:100%;height:100%;object-fit:contain;display:block;transform-origin:50% 92%;
   transition:transform .32s cubic-bezier(.2,.7,.3,1)}
-.plek.knijp img{transform:scale(1.22,.68);transition-duration:.09s}
+.knijp img{transform:scale(1.22,.68)!important;transition-duration:.09s!important}
 .uitleg{margin:10px 0 0;font-size:.95rem;color:var(--zacht)}
 
-main{max-width:640px;margin:0 auto;padding:36px 16px 8px}
-h2{font:400 1.9rem/1.1 Titan,Nunito,sans-serif;margin:0 0 12px;color:var(--geel)}
-p{margin:0 0 14px;max-width:62ch}
-section+section{margin-top:44px}
+/* ---------- secties ---------- */
+section.binnen{padding-top:88px}
+h2{font:400 clamp(2rem,4.4vw,2.8rem)/1.05 Titan,Nunito,sans-serif;margin:0 0 14px;color:var(--geel)}
+h3{font:400 1.6rem/1.1 Titan,Nunito,sans-serif;margin:0 0 10px}
+p{margin:0 0 14px;max-width:60ch}
+.inleiding{color:var(--zacht);margin-bottom:28px}
 
-.test{background:var(--paars);border-radius:22px;padding:22px 20px 20px}
-.test ol{margin:4px 0 0;padding:0;list-style:none;counter-reset:stap}
-.test li{counter-increment:stap;display:grid;grid-template-columns:2.2rem 1fr;align-items:start;gap:10px;padding:10px 0}
-.test li+li{border-top:2px solid #52157f}
-.test li::before{content:counter(stap);font:400 1.35rem/1.6rem Titan,sans-serif;color:var(--nacht);background:var(--groen);
-  border-radius:50%;width:2.2rem;height:2.2rem;display:grid;place-items:center}
-.test a{font-weight:900}
+/* spel: om en om beeld en tekst, zodat het geen rij gelijke kaartjes wordt */
+.rij{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:36px;align-items:center;margin-top:40px}
+.rij:nth-child(even of .rij){grid-template-columns:minmax(0,1fr) minmax(0,260px)}
+.rij:nth-child(even of .rij) img{order:2}
+.rij img{width:100%;height:auto;aspect-ratio:9/16;border-radius:22px;background:var(--paars)}
+.rij .label{display:inline-block;font:400 .95rem/1 Titan,sans-serif;color:var(--nacht);background:var(--blauw);padding:6px 10px;border-radius:9px;margin-bottom:12px}
+@media (max-width:700px){
+  .rij,.rij:nth-child(even of .rij){grid-template-columns:1fr;gap:18px}
+  .rij img,.rij:nth-child(even of .rij) img{order:0;width:min(70%,260px);margin:0 auto}
+}
+
+/* trailer: pas bij klikken wordt YouTube geladen */
+.film{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:36px;align-items:center}
+.speler{position:relative;width:100%;max-width:340px;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:var(--paars);justify-self:center}
+.speler button{all:unset;cursor:pointer;position:absolute;inset:0;display:grid;place-items:center}
+.speler img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.speler .afspelen{position:relative;width:84px;height:84px;border-radius:50%;background:var(--roze);box-shadow:0 6px 0 var(--rand);display:grid;place-items:center}
+.speler .afspelen::before{content:"";margin-left:6px;border-left:26px solid #fff;border-top:16px solid transparent;border-bottom:16px solid transparent}
+.speler iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .klein{font-size:.95rem;color:var(--zacht)}
+@media (max-width:700px){.film{grid-template-columns:1fr}}
 
-.beelden{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 16px 14px;margin:0 -16px;
-  scrollbar-width:thin;scrollbar-color:#6a2aa0 transparent}
-.beelden img{flex:0 0 auto;width:min(46vw,210px);height:auto;aspect-ratio:9/16;border-radius:16px;scroll-snap-align:start;background:var(--paars)}
+/* verzameling: zoals het album in het spel */
+.album{background:var(--paars);border-radius:28px;padding:24px 20px 20px}
+.album-kop{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:16px}
+.album-kop .teller{font:400 1.3rem/1 Titan,sans-serif;color:var(--geel);white-space:nowrap}
+.vakken{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px}
+.vak{appearance:none;border:0;margin:0;padding:8px 6px 6px;border-radius:18px;background:var(--paars2);cursor:pointer;color:var(--wit);
+  font:800 .85rem/1.2 Nunito,sans-serif;display:grid;gap:4px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.vak span{display:block;text-align:center}
+.vak.dicht{cursor:default;color:#b48fd6}
+.vak.dicht img{filter:brightness(0) opacity(.35)}
+@media (max-width:480px){.album{padding:20px 12px 12px}.vakken{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.vak{font-size:.72rem;padding:6px 3px 5px;border-radius:14px}}
 
-footer{max-width:640px;margin:48px auto 0;padding:20px 16px 36px;border-top:2px solid #3a0d5e;font-size:.95rem;color:var(--zacht)}
-footer a{color:var(--wit)}
-footer p{margin:0 0 6px}
+/* testen */
+.test{background:var(--paars);border-radius:28px;padding:28px 24px 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.test ol{margin:0;padding:0;list-style:none;counter-reset:stap}
+.test li{counter-increment:stap;display:grid;grid-template-columns:2.4rem 1fr;align-items:start;gap:12px;padding:12px 0}
+.test li+li{border-top:2px solid var(--paars2)}
+.test li::before{content:counter(stap);font:400 1.4rem/1.6rem Titan,sans-serif;color:var(--nacht);background:var(--groen);
+  border-radius:50%;width:2.4rem;height:2.4rem;display:grid;place-items:center}
+.test a{font-weight:900}
+@media (max-width:760px){.test{grid-template-columns:1fr;gap:8px}}
 
-@media (prefers-reduced-motion:reduce){h1{transform:none}.plek img{transition:none}}
+/* vragen */
+.vragen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+details{border-top:2px solid #3a0d5e;padding:14px 0}
+summary{cursor:pointer;font:400 1.2rem/1.3 Titan,Nunito,sans-serif;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--geel)}
+details[open] summary::after{content:"–"}
+details p{margin:10px 0 0;color:var(--zacht)}
+@media (max-width:760px){.vragen{grid-template-columns:1fr}}
+
+/* voet */
+footer{margin-top:88px;background:#170230;border-top:2px solid #3a0d5e}
+.voet{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px;padding:40px 16px 20px}
+.voet h4{margin:0 0 10px;font:400 1.05rem/1 Titan,sans-serif;color:var(--geel)}
+.voet ul{list-style:none;margin:0;padding:0}
+.voet li{margin:0 0 8px}
+.voet a{color:var(--wit);text-decoration:none}
+.voet a:hover{text-decoration:underline}
+.voet .merk{margin-bottom:10px}
+.onder{padding:16px;border-top:2px solid #2a0548;color:#b48fd6;font-size:.9rem;text-align:center}
+@media (max-width:760px){.voet{grid-template-columns:1fr 1fr}.voet>div:first-child{grid-column:1/-1}}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}h1{transform:none}.plek img,.vak img{transition:none}}
 </style>
 </head>
 <body>
 
-<header class="kop">
+<nav class="nav" aria-label="Main">
+  <div class="binnen">
+    <a class="merk" href="#top"><img src="img/icon-192.webp" width="36" height="36" alt="">Smoosh Rush</a>
+    <ul>
+      <li><a href="#game">The game</a></li>
+      <li><a href="#trailer">Trailer</a></li>
+      <li><a href="#squishies">Squishies</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a class="knop" href="#play">Play it</a>
+  </div>
+</nav>
+
+<header class="kop" id="top">
   <img class="icoon" src="img/icon-192.webp" width="96" height="96" alt="">
   <h1><span>Smoosh</span><span class="rush">Rush</span></h1>
   <p class="ondertitel">A color sorting puzzle where every piece is a soft, bouncy squishy.</p>
+  <a class="knop" href="#play">Get it on Android</a>
 
   <div class="band" aria-label="Five squishies on the belt">
     <div class="plekken">
@@ -93,62 +177,193 @@ footer p{margin:0 0 6px}
 </header>
 
 <main>
-  <section>
-    <h2>How it plays</h2>
-    <p>Tap a box and its squishies roll onto the belt. Match four of a kind and the box smooshes shut. The belt only has a few spots, so it gets trickier than it looks.</p>
-    <p>Beat ten levels and the Giant Press comes down on a whole pile of them. Drop two into the mixer and a shark and a pickle become Sharkle. In the Squish Room there is no timer and no score, just stretching and poking.</p>
-    <p>500 levels, 68 squishies to collect, and it plays offline without an account.</p>
-  </section>
+  <section id="game" class="binnen">
+    <h2>The game</h2>
+    <p class="inleiding">Easy to pick up, surprisingly tricky to master. 500 levels, from relaxing to Super Hard.</p>
 
-  <section aria-label="Screenshots">
-    <div class="beelden">
+    <div class="rij">
       <img src="img/1-sort.webp" width="540" height="960" alt="Sorting squishies on the belt" loading="lazy">
+      <div>
+        <span class="label">Sort</span>
+        <h3>Four of a kind, then smoosh</h3>
+        <p>Tap a box and its squishies roll onto the belt. Match four of a kind and the box smooshes shut. The belt only has a few spots, so think before you tap.</p>
+        <p class="klein">Later on: frozen squishies, sticky slime, locked boxes and belts that switch direction.</p>
+      </div>
+    </div>
+
+    <div class="rij">
       <img src="img/2-press.webp" width="540" height="960" alt="The Giant Press coming down on a pile of squishies" loading="lazy">
+      <div>
+        <span class="label">Press</span>
+        <h3>The Giant Press</h3>
+        <p>Beat ten levels and the press comes down. Hold to squash a whole pile of squishies until it goes splat.</p>
+      </div>
+    </div>
+
+    <div class="rij">
       <img src="img/7-mixer.webp" width="540" height="960" alt="The Squishy Mixer turning a shark into Sharkle" loading="lazy">
+      <div>
+        <span class="label">Mix</span>
+        <h3>The Squishy Mixer</h3>
+        <p>Drop two squishies in the blender and hold. A shark and a pickle become Sharkle. There are thousands of silly mixes.</p>
+      </div>
+    </div>
+
+    <div class="rij">
       <img src="img/3-room.webp" width="540" height="960" alt="Stretching a squishy in the Squish Room" loading="lazy">
+      <div>
+        <span class="label">Relax</span>
+        <h3>The Squish Room</h3>
+        <p>No timer, no score, no way to lose. Stretch, squash, twist and poke your favorites. Tap fast enough and some of them show you a secret.</p>
+      </div>
     </div>
   </section>
 
-  <!-- Zodra de app openbaar in Google Play staat: deze sectie vervangen door een gewone link naar
-       https://play.google.com/store/apps/details?id=nl.smooshrush.app -->
-  <section class="test" id="test">
-    <h2>Play it now</h2>
-    <p>Smoosh Rush is in closed testing on Google Play. It's Android only for now, and anyone can join.</p>
-    <ol>
-      <li><span><a href="https://groups.google.com/g/smooshrush">Join the Google Group</a>. This is what puts you on the tester list.</span></li>
-      <li><span><a href="https://play.google.com/apps/testing/nl.smooshrush.app">Opt in as a tester</a> with the same Google account.</span></li>
-      <li><span><a href="https://play.google.com/store/apps/details?id=nl.smooshrush.app">Install it from Google Play</a>. The page only opens for testers.</span></li>
-    </ol>
-    <p class="klein">Free to play. It has ads and optional in-app purchases, and you don't need to buy anything to test it.</p>
+  <section id="trailer" class="binnen">
+    <div class="film">
+      <div>
+        <h2>Trailer</h2>
+        <p>Half a minute of the game: sorting on the belt, squashing under the press and mixing a shark with a donut.</p>
+        <p class="klein">The video plays from YouTube. It only loads once you press play. More clips on <a href="https://www.youtube.com/@SmooshRush">youtube.com/@SmooshRush</a>.</p>
+      </div>
+      <div class="speler" id="speler">
+        <button type="button" aria-label="Play the trailer">
+          <img src="img/2-press.webp" width="540" height="960" alt="" loading="lazy">
+          <span class="afspelen"></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section id="squishies" class="binnen">
+    <h2>The squishies</h2>
+    <p class="inleiding">68 to collect by playing, each with a golden version to catch. Dress them in cowboy hats, glitter or see-through jelly. Tap one to give it a squeeze.</p>
+    <div class="album">
+      <div class="album-kop"><h3>Album</h3><span class="teller">21 / 68</span></div>
+      <div class="vakken" id="vakken"></div>
+    </div>
+  </section>
+
+  <section id="play" class="binnen">
+    <div class="test">
+      <div>
+        <h2>Play it now</h2>
+        <p>Smoosh Rush is in closed testing on Google Play. It's Android only for now (Android 8.0 or newer), and anyone can join.</p>
+        <p class="klein">Free to play. It has ads and optional in-app purchases. You don't need to buy anything to test it.</p>
+      </div>
+      <!-- Zodra de app openbaar in Google Play staat: deze stappen vervangen door een gewone link naar
+           https://play.google.com/store/apps/details?id=nl.smooshrush.app -->
+      <ol>
+        <li><span><a href="https://groups.google.com/g/smooshrush">Join the Google Group</a>. This is what puts you on the tester list.</span></li>
+        <li><span><a href="https://play.google.com/apps/testing/nl.smooshrush.app">Opt in as a tester</a> with the same Google account.</span></li>
+        <li><span><a href="https://play.google.com/store/apps/details?id=nl.smooshrush.app">Install it from Google Play</a>. The page only opens for testers.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="faq" class="binnen">
+    <h2>Questions</h2>
+    <div class="vragen">
+      <div>
+        <details><summary>Is it free?</summary><p>Yes. The game shows ads and has optional purchases, like extra squishy packs or removing ads. Every level can be played without paying.</p></details>
+        <details><summary>Does it work offline?</summary><p>Yes, you can play without a connection and without an account. Ads and purchases need internet.</p></details>
+        <details><summary>Is there an iPhone version?</summary><p>Not yet. Smoosh Rush is Android only for now.</p></details>
+      </div>
+      <div>
+        <details><summary>Will I lose my progress?</summary><p>Your progress is stored on your phone and included in your Android backup. Purchases can be restored with Restore Purchases in the game.</p></details>
+        <details><summary>What data does it collect?</summary><p>The game itself sends nothing. Google's ads and Google Play do. The <a href="https://maikeljaspers1992-tech.github.io/SmooshRush-Privacy/">privacy policy</a> lists exactly what.</p></details>
+        <details><summary>I found a bug</summary><p>Thank you. Mail <a href="mailto:maikeljdev@gmail.com">maikeljdev@gmail.com</a> with your phone model and what happened, or post it in the <a href="https://groups.google.com/g/smooshrush">Google Group</a>.</p></details>
+      </div>
+    </div>
   </section>
 </main>
 
 <footer>
-  <p><a href="https://maikeljaspers1992-tech.github.io/SmooshRush-Privacy/">Privacy policy</a></p>
-  <p>Questions or bugs: <a href="mailto:maikeljdev@gmail.com">maikeljdev@gmail.com</a></p>
-  <p>Made by one developer in the Netherlands.</p>
+  <div class="binnen voet">
+    <div>
+      <a class="merk" href="#top"><img src="img/icon-192.webp" width="36" height="36" alt="">Smoosh Rush</a>
+      <p class="klein">A squishy sorting puzzle for Android, made by one developer in the Netherlands.</p>
+    </div>
+    <div>
+      <h4>Game</h4>
+      <ul>
+        <li><a href="#game">The game</a></li>
+        <li><a href="#squishies">Squishies</a></li>
+        <li><a href="#play">Become a tester</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Follow</h4>
+      <ul>
+        <li><a href="https://www.youtube.com/@SmooshRush">YouTube</a></li>
+        <li><a href="https://groups.google.com/g/smooshrush">Google Group</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Info</h4>
+      <ul>
+        <li><a href="https://maikeljaspers1992-tech.github.io/SmooshRush-Privacy/">Privacy policy</a></li>
+        <li><a href="mailto:maikeljdev@gmail.com">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="onder">© 2026 Smoosh Rush. Google Play is a trademark of Google LLC.</div>
 </footer>
 
 <script>
 // prikken zoals in de Squish Room: indrukken, ander gezichtje, loslaten
-for (const b of document.querySelectorAll('.plek')) {
-  const img = b.querySelector('img'), n = b.dataset.n;
-  for (const k of [2, 3]) new Image().src = 'img/' + n + k + '.webp';
+function prikbaar(b, map, n) {
+  const img = b.querySelector('img');
   let terug;
   const knijp = () => {
     clearTimeout(terug);
-    img.src = 'img/' + n + (Math.random() < .5 ? 2 : 3) + '.webp';
+    img.src = map + n + (map === 'img/' ? (Math.random() < .5 ? 2 : 3) : 3) + '.webp';
     b.classList.add('knijp');
   };
   const los = () => {
     b.classList.remove('knijp');
-    terug = setTimeout(() => img.src = 'img/' + n + '0.webp', 700);
+    terug = setTimeout(() => img.src = map + n + '0.webp', 700);
   };
   b.addEventListener('pointerdown', knijp);
   for (const e of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(e, los);
   b.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); knijp(); } });
   b.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') los(); });
 }
+for (const b of document.querySelectorAll('.plek')) {
+  for (const k of [2, 3]) new Image().src = 'img/' + b.dataset.n + k + '.webp';
+  prikbaar(b, 'img/', b.dataset.n);
+}
+
+// het album: 21 open, de rest nog te verdienen
+const OPEN = [['haai','Shark'],['augurk','Pickle'],['boter','Butter'],['capibara','Capybara'],['boba','Boba'],['donut','Donut'],
+  ['eenhoorn','Unicorn'],['dino','Dino'],['ramen','Ramen'],['axolotl','Axolotl'],['octopus','Octopus'],['pizza','Pizza'],
+  ['sushi','Sushi'],['croissant','Croissant'],['avocado','Avocado'],['cappuccino','Cappuccino'],['pinguin','Penguin'],
+  ['kikker','Frog'],['taco','Taco'],['narwal','Narwhal'],['mandarijn','Tangerine']];
+const DICHT = ['tijger','kwal','bij','uil','vos','walvis','cactus'];
+const vakken = document.getElementById('vakken');
+for (const [n, naam] of OPEN) {
+  const b = document.createElement('button');
+  b.className = 'vak'; b.type = 'button'; b.setAttribute('aria-label', 'Squeeze the ' + naam);
+  b.innerHTML = '<img src="img/sq/' + n + '0.webp" width="160" height="160" alt="" loading="lazy"><span>' + naam + '</span>';
+  vakken.append(b);
+  prikbaar(b, 'img/sq/', n);
+}
+for (const n of DICHT) {
+  const d = document.createElement('div');
+  d.className = 'vak dicht';
+  d.innerHTML = '<img src="img/sq/' + n + '0.webp" width="160" height="160" alt="" loading="lazy"><span>???</span>';
+  vakken.append(d);
+}
+
+// trailer pas laden na een klik, via het privacyvriendelijke domein van YouTube
+document.querySelector('#speler button').addEventListener('click', e => {
+  const f = document.createElement('iframe');
+  f.src = 'https://www.youtube-nocookie.com/embed/JONvqvOM3v8?autoplay=1&rel=0&playsinline=1';
+  f.title = 'Smoosh Rush trailer';
+  f.allow = 'autoplay; encrypted-media; picture-in-picture';
+  f.allowFullscreen = true;
+  e.currentTarget.replaceWith(f);
+});
 </script>
 </body>
 </html>
