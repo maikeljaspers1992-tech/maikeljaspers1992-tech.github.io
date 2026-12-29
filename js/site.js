@@ -1,6 +1,8 @@
 // Alles wat de pagina doet behalve de grote squishy (die staat in jelly.js)
 document.documentElement.classList.add('js');
 
+const NL = document.documentElement.lang === 'nl';
+
 document.addEventListener('DOMContentLoaded', () => {
   // hoe het werkt: de stap in beeld bepaalt wat de telefoon laat zien
   const stappen = [...document.querySelectorAll('.stap')];
@@ -19,10 +21,10 @@ document.addEventListener('DOMContentLoaded', () => {
   // album: knijpen, en alles in goud
   const album = document.getElementById('album');
   const goud = document.getElementById('goud');
-  const bron = (n, gezicht) => 'img/sq/' + n + gezicht + (album.classList.contains('goud') ? 'g' : '') + '.webp';
+  const bron = (n, gezicht) => '/img/sq/' + n + gezicht + (album.classList.contains('goud') ? 'g' : '') + '.webp';
   for (const vak of album.querySelectorAll('button.vak')) {
     const img = vak.querySelector('img'), n = vak.dataset.n, naam = vak.textContent.trim();
-    vak.setAttribute('aria-label', 'Squeeze the ' + naam);
+    vak.setAttribute('aria-label', NL ? naam + ', knijp erin' : 'Squeeze the ' + naam);
     let terug;
     const knijp = () => { clearTimeout(terug); img.src = bron(n, 2); vak.classList.add('knijp'); };
     const los = () => { vak.classList.remove('knijp'); terug = setTimeout(() => { img.src = bron(n, 0); }, 650); };
@@ -44,7 +46,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (knop) knop.addEventListener('click', () => {
     const f = document.createElement('iframe');
     f.src = 'https://www.youtube-nocookie.com/embed/JONvqvOM3v8?autoplay=1&rel=0&playsinline=1&modestbranding=1';
-    f.title = 'Smoosh Rush trailer';
+    f.title = NL ? 'Trailer van Smoosh Rush' : 'Smoosh Rush trailer';
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     f.referrerPolicy = 'strict-origin-when-cross-origin';
     f.setAttribute('allowfullscreen', '');

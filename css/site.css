@@ -234,3 +234,17 @@ details p{margin-top:12px;color:var(--zacht);max-width:58ch}
 .leeg img{width:min(320px,70vw)}
 .leeg .kopje{color:var(--wit);-webkit-text-stroke:.14em var(--pruim);paint-order:stroke fill}
 .leeg .onder{margin:0 auto 8px;order:0}
+
+/* taalknop */
+.taal{margin-left:8px;display:inline-grid;place-items:center;min-width:44px;height:40px;padding:0 10px;border-radius:12px;
+  border:2px solid rgba(255,255,255,.18);color:var(--wit);text-decoration:none;font:400 .95rem/1 Titan,sans-serif}
+.taal:hover{border-color:var(--geel);color:var(--geel)}
+.voet-onder a{color:var(--grijs)}
+@media (max-width:820px){.taal{margin-left:auto}.nav .taal+.knop{margin-left:8px}}
+@media (max-width:430px){
+  .nav-rij{gap:10px}
+  .merk{font-size:1.1rem;gap:8px}
+  .merk img{width:32px;height:32px}
+  .taal{min-width:40px;height:36px;font-size:.85rem}
+  .knop-klein{padding:0 12px;min-height:36px;font-size:.92rem}
+}
