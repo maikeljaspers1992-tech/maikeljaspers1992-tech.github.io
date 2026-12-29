@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://maikeljaspers1992-tech.github.io/sitemap.xml

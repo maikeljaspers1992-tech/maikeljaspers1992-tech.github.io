@@ -1,0 +1,4 @@
+Contact: mailto:maikeljdev@gmail.com
+Expires: 2027-12-31T23:00:00.000Z
+Preferred-Languages: en, nl
+Canonical: https://maikeljaspers1992-tech.github.io/.well-known/security.txt
