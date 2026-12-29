@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smoosh Rush: Squishy Sort</title>
+<meta name="description" content="A color sorting puzzle for Android where every piece is a soft, bouncy squishy. In closed testing on Google Play.">
+<meta name="theme-color" content="#ff1f8f">
+<link rel="icon" href="img/icon-192.webp" type="image/webp">
+<meta property="og:title" content="Smoosh Rush: Squishy Sort">
+<meta property="og:description" content="Sort cute squishies, smash them under a giant press and collect all 68.">
+<meta property="og:image" content="https://maikeljaspers1992-tech.github.io/img/banner.png">
+<meta property="og:type" content="website">
+<style>
+@font-face{font-family:Titan;src:url(fonts/titan.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Nunito;font-weight:700;src:url(fonts/nunito-700.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Nunito;font-weight:800 900;src:url(fonts/nunito-900.woff2) format("woff2");font-display:swap}
+:root{
+  --roze:#ff1f8f;--straal:#ff3f9f;--paars:#3b0a63;--nacht:#1f0438;--rand:#4a0046;
+  --geel:#ffe600;--wit:#fff;--zacht:#f3dcff;--groen:#7dff00;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--nacht);color:var(--wit);font:700 1.0625rem/1.55 Nunito,system-ui,sans-serif}
+a{color:var(--geel);text-underline-offset:.18em}
+a:focus-visible,button:focus-visible{outline:3px solid var(--geel);outline-offset:3px}
+
+/* zelfde stralen als het startscherm van het spel */
+.kop{position:relative;overflow:hidden;text-align:center;padding:40px 16px 0;
+  background:radial-gradient(60% 50% at 50% 42%,#ffb300aa,#ff4d6d55 55%,#ff1f8f00 80%),
+    repeating-conic-gradient(from 4deg at 50% 42%,var(--straal) 0 10deg,var(--roze) 10deg 20deg)}
+.icoon{width:96px;height:96px;border-radius:22px;display:block;margin:0 auto 14px;box-shadow:0 6px 0 var(--rand)}
+h1{margin:0;font:400 clamp(3.4rem,15vw,6.2rem)/.92 Titan,Nunito,sans-serif;letter-spacing:.01em;
+  -webkit-text-stroke:.16em var(--rand);paint-order:stroke fill;transform:rotate(-3deg)}
+h1 span{display:block}
+h1 .rush{color:var(--geel);margin-left:.9em}
+.ondertitel{margin:18px auto 0;max-width:30ch;font-weight:900;font-size:1.25rem;line-height:1.3;
+  -webkit-text-stroke:.22em var(--rand);paint-order:stroke fill}
+
+/* de band: weinig plekken, net als in het spel */
+.band{margin:34px auto 0;max-width:620px;padding:12px 10px 16px;background:var(--paars);border-radius:26px 26px 0 0;
+  box-shadow:inset 0 -10px 0 #2a0548}
+.plekken{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.plek{appearance:none;border:0;padding:6px;margin:0;border-radius:18px;background:#5a1690;cursor:pointer;aspect-ratio:1;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.plek img{width:100%;height:100%;object-fit:contain;display:block;transform-origin:50% 92%;
+  transition:transform .32s cubic-bezier(.2,.7,.3,1)}
+.plek.knijp img{transform:scale(1.22,.68);transition-duration:.09s}
+.uitleg{margin:10px 0 0;font-size:.95rem;color:var(--zacht)}
+
+main{max-width:640px;margin:0 auto;padding:36px 16px 8px}
+h2{font:400 1.9rem/1.1 Titan,Nunito,sans-serif;margin:0 0 12px;color:var(--geel)}
+p{margin:0 0 14px;max-width:62ch}
+section+section{margin-top:44px}
+
+.test{background:var(--paars);border-radius:22px;padding:22px 20px 20px}
+.test ol{margin:4px 0 0;padding:0;list-style:none;counter-reset:stap}
+.test li{counter-increment:stap;display:grid;grid-template-columns:2.2rem 1fr;align-items:start;gap:10px;padding:10px 0}
+.test li+li{border-top:2px solid #52157f}
+.test li::before{content:counter(stap);font:400 1.35rem/1.6rem Titan,sans-serif;color:var(--nacht);background:var(--groen);
+  border-radius:50%;width:2.2rem;height:2.2rem;display:grid;place-items:center}
+.test a{font-weight:900}
+.klein{font-size:.95rem;color:var(--zacht)}
+
+.beelden{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 16px 14px;margin:0 -16px;
+  scrollbar-width:thin;scrollbar-color:#6a2aa0 transparent}
+.beelden img{flex:0 0 auto;width:min(46vw,210px);height:auto;aspect-ratio:9/16;border-radius:16px;scroll-snap-align:start;background:var(--paars)}
+
+footer{max-width:640px;margin:48px auto 0;padding:20px 16px 36px;border-top:2px solid #3a0d5e;font-size:.95rem;color:var(--zacht)}
+footer a{color:var(--wit)}
+footer p{margin:0 0 6px}
+
+@media (prefers-reduced-motion:reduce){h1{transform:none}.plek img{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="kop">
+  <img class="icoon" src="img/icon-192.webp" width="96" height="96" alt="">
+  <h1><span>Smoosh</span><span class="rush">Rush</span></h1>
+  <p class="ondertitel">A color sorting puzzle where every piece is a soft, bouncy squishy.</p>
+
+  <div class="band" aria-label="Five squishies on the belt">
+    <div class="plekken">
+      <button class="plek" data-n="boter" aria-label="Poke the butter"><img src="img/boter0.webp" width="160" height="160" alt=""></button>
+      <button class="plek" data-n="augurk" aria-label="Poke the pickle"><img src="img/augurk0.webp" width="160" height="160" alt=""></button>
+      <button class="plek" data-n="capibara" aria-label="Poke the capybara"><img src="img/capibara0.webp" width="160" height="160" alt=""></button>
+      <button class="plek" data-n="haai" aria-label="Poke the shark"><img src="img/haai0.webp" width="160" height="160" alt=""></button>
+      <button class="plek" data-n="boba" aria-label="Poke the boba"><img src="img/boba0.webp" width="160" height="160" alt=""></button>
+    </div>
+    <p class="uitleg">Go on, poke one.</p>
+  </div>
+</header>
+
+<main>
+  <section>
+    <h2>How it plays</h2>
+    <p>Tap a box and its squishies roll onto the belt. Match four of a kind and the box smooshes shut. The belt only has a few spots, so it gets trickier than it looks.</p>
+    <p>Beat ten levels and the Giant Press comes down on a whole pile of them. Drop two into the mixer and a shark and a pickle become Sharkle. In the Squish Room there is no timer and no score, just stretching and poking.</p>
+    <p>500 levels, 68 squishies to collect, and it plays offline without an account.</p>
+  </section>
+
+  <section aria-label="Screenshots">
+    <div class="beelden">
+      <img src="img/1-sort.webp" width="540" height="960" alt="Sorting squishies on the belt" loading="lazy">
+      <img src="img/2-press.webp" width="540" height="960" alt="The Giant Press coming down on a pile of squishies" loading="lazy">
+      <img src="img/7-mixer.webp" width="540" height="960" alt="The Squishy Mixer turning a shark into Sharkle" loading="lazy">
+      <img src="img/3-room.webp" width="540" height="960" alt="Stretching a squishy in the Squish Room" loading="lazy">
+    </div>
+  </section>
+
+  <!-- Zodra de app openbaar in Google Play staat: deze sectie vervangen door een gewone link naar
+       https://play.google.com/store/apps/details?id=nl.smooshrush.app -->
+  <section class="test" id="test">
+    <h2>Play it now</h2>
+    <p>Smoosh Rush is in closed testing on Google Play. It's Android only for now, and anyone can join.</p>
+    <ol>
+      <li><span><a href="https://groups.google.com/g/smooshrush">Join the Google Group</a>. This is what puts you on the tester list.</span></li>
+      <li><span><a href="https://play.google.com/apps/testing/nl.smooshrush.app">Opt in as a tester</a> with the same Google account.</span></li>
+      <li><span><a href="https://play.google.com/store/apps/details?id=nl.smooshrush.app">Install it from Google Play</a>. The page only opens for testers.</span></li>
+    </ol>
+    <p class="klein">Free to play. It has ads and optional in-app purchases, and you don't need to buy anything to test it.</p>
+  </section>
+</main>
+
+<footer>
+  <p><a href="https://maikeljaspers1992-tech.github.io/SmooshRush-Privacy/">Privacy policy</a></p>
+  <p>Questions or bugs: <a href="mailto:maikeljdev@gmail.com">maikeljdev@gmail.com</a></p>
+  <p>Made by one developer in the Netherlands.</p>
+</footer>
+
+<script>
+// prikken zoals in de Squish Room: indrukken, ander gezichtje, loslaten
+for (const b of document.querySelectorAll('.plek')) {
+  const img = b.querySelector('img'), n = b.dataset.n;
+  for (const k of [2, 3]) new Image().src = 'img/' + n + k + '.webp';
+  let terug;
+  const knijp = () => {
+    clearTimeout(terug);
+    img.src = 'img/' + n + (Math.random() < .5 ? 2 : 3) + '.webp';
+    b.classList.add('knijp');
+  };
+  const los = () => {
+    b.classList.remove('knijp');
+    terug = setTimeout(() => img.src = 'img/' + n + '0.webp', 700);
+  };
+  b.addEventListener('pointerdown', knijp);
+  for (const e of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(e, los);
+  b.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); knijp(); } });
+  b.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') los(); });
+}
+</script>
+</body>
+</html>
